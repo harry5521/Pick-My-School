@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compare Schools | Pick My School</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        /* =========================
+NAVBAR
+========================= */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, .9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, .05);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        .logo span {
+            color: #111827;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 80px;
+            right: -100%;
+            width: 280px;
+            background: white;
+            padding: 25px;
+            box-shadow: -5px 10px 25px rgba(0, 0, 0, .08);
+            transition: .4s;
+            border-radius: 20px 0 0 20px;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 14px 0;
+            text-decoration: none;
+            color: #374151;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* =========================
+HEADER
+========================= */
+
+        .page-header {
+            padding: 150px 7% 70px;
+            text-align: center;
+            background: linear-gradient(135deg,
+                    #eff6ff,
+                    #ffffff);
+        }
+
+        .page-header h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.9;
+            color: #6b7280;
+        }
+
+        /* =========================
+COMPARE FORM
+========================= */
+
+        .compare-section {
+            padding: 80px 7%;
+        }
+
+        .compare-box {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+        }
+
+        .compare-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 20px;
+            align-items: end;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .field select {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            outline: none;
+            background: #f3f4f6;
+            border-radius: 14px;
+        }
+
+        .compare-btn {
+            padding: 16px 30px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* =========================
+RESULT PLACEHOLDER
+========================= */
+
+        .result-section {
+            padding: 0 7% 80px;
+        }
+
+        .result-container {
+            display: none;
+        }
+
+        /* COMPARISON TABLE */
+
+        .compare-table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+        }
+
+        .compare-table th {
+            background: #2563eb;
+            color: white;
+            padding: 18px;
+        }
+
+        .compare-table td {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        .compare-table td:first-child {
+            font-weight: 600;
+        }
+
+        .compare-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 20px;
+            align-items: end;
+            width: 100%;
+        }
+
+        .field {
+            width: 100%;
+        }
+
+        .field select {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* HIGHLIGHTS */
+
+        .highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .highlight-card {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+        }
+
+        .highlight-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .highlight-card p {
+            line-height: 1.8;
+            color: #6b7280;
+        }
+
+        /* RECOMMENDATION */
+
+        .recommendation {
+            background: linear-gradient(135deg,
+                    #2563eb,
+                    #1d4ed8);
+            padding: 40px;
+            border-radius: 24px;
+            color: white;
+        }
+
+        .recommendation h2 {
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #111827;
+            padding: 80px 7% 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-grid h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-grid p,
+        .footer-grid a {
+            color: #9ca3af;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        @media(max-width:900px) {
+
+            .highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        /* =========================
+RESPONSIVE
+========================= */
+
+        @media(max-width:900px) {
+
+            .compare-form {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .nav-links,
+            .nav-btn {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .page-header h1 {
+                font-size: 38px;
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .compare-box {
+                padding: 25px;
+            }
+
+            .field select {
+                width: 100%;
+            }
+
+            .compare-btn {
+                width: 100%;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Pick<span>MySchool</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="schools.html">Schools</a>
+            <a href="compare.html">Compare</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="fees.html">Fees</a>
+            <a href="career.html">Career</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <button class="nav-btn">
+            Explore Schools
+        </button>
+
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </nav>
+
+    <!-- MOBILE MENU -->
+
+    <div class="mobile-menu" id="mobileMenu">
+
+        <a href="index.html">Home</a>
+        <a href="schools.html">Schools</a>
+        <a href="compare.html">Compare</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="fees.html">Fees</a>
+        <a href="career.html">Career</a>
+        <a href="contact.html">Contact</a>
+
+    </div>
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <h1>Compare Schools Side by Side</h1>
+
+        <p>
+            Evaluate schools based on ratings, curriculum,
+            facilities and fee structures before making
+            an informed educational decision.
+        </p>
+
+    </section>
+
+    <!-- COMPARE FORM -->
+
+    <section class="compare-section">
+
+        <div class="compare-box">
+
+            <div class="compare-form">
+
+                <div class="field">
+
+                    <label>Select School 1</label>
+
+                    <select id="school1">
+
+                        <option value="">Choose School</option>
+
+                        <option>Bright Future School</option>
+                        <option>Green Valley Academy</option>
+                        <option>Oxford Modern School</option>
+                        <option>Sunrise International</option>
+                        <option>Beacon Heights School</option>
+                        <option>City Grammar School</option>
+                        <option>Scholars Academy</option>
+                        <option>Future Leaders School</option>
+
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label>Select School 2</label>
+
+                    <select id="school2">
+
+                        <option value="">Choose School</option>
+
+                        <option>Bright Future School</option>
+                        <option>Green Valley Academy</option>
+                        <option>Oxford Modern School</option>
+                        <option>Sunrise International</option>
+                        <option>Beacon Heights School</option>
+                        <option>City Grammar School</option>
+                        <option>Scholars Academy</option>
+                        <option>Future Leaders School</option>
+
+                    </select>
+
+                </div>
+
+                <button class="compare-btn" onclick="compareSchools()">
+
+                    Compare Schools
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RESULTS SECTION -->
+
+    <section class="result-section">
+
+        <div class="result-container" id="comparisonResult">
+
+            <!-- Part 2 Content Here -->
+
+            <!-- COMPARISON TABLE -->
+
+            <div class="compare-table-wrapper">
+
+                <table class="compare-table">
+
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th id="school1Name">School 1</th>
+                            <th id="school2Name">School 2</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Rating</td>
+                            <td id="rating1"></td>
+                            <td id="rating2"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Curriculum</td>
+                            <td id="curriculum1"></td>
+                            <td id="curriculum2"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Monthly Fee</td>
+                            <td id="fee1"></td>
+                            <td id="fee2"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Library</td>
+                            <td id="library1"></td>
+                            <td id="library2"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Computer Lab</td>
+                            <td id="computer1"></td>
+                            <td id="computer2"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Sports Ground</td>
+                            <td id="sports1"></td>
+                            <td id="sports2"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Smart Classrooms</td>
+                            <td id="smart1"></td>
+                            <td id="smart2"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Student Activities</td>
+                            <td id="activity1"></td>
+                            <td id="activity2"></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- HIGHLIGHTS -->
+
+            <div class="highlights">
+
+                <div class="highlight-card">
+
+                    <h3 id="highlightTitle1"></h3>
+
+                    <p id="highlightDesc1"></p>
+
+                </div>
+
+                <div class="highlight-card">
+
+                    <h3 id="highlightTitle2"></h3>
+
+                    <p id="highlightDesc2"></p>
+
+                </div>
+
+            </div>
+
+            <!-- RECOMMENDATION -->
+
+            <div class="recommendation">
+
+                <h2>Comparison Summary</h2>
+
+                <p id="recommendationText"></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h3>Pick My School</h3>
+
+                <p>
+                    Helping parents compare schools,
+                    fees and reviews to make informed
+                    educational decisions.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="schools.html">Schools</a>
+                <a href="compare.html">Compare</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="fees.html">Fees</a>
+
+            </div>
+
+            <div>
+
+                <h3>Contact</h3>
+
+                <p>info@pickmyschool.com</p>
+                <p>+92 300 1234567</p>
+                <p>Karachi, Pakistan</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Pick My School. All Rights Reserved.
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        /* MOBILE MENU */
+
+        function toggleMenu() {
+            document.getElementById("mobileMenu")
+                .classList.toggle("active");
+        }
+
+        /* SCHOOL DATA */
+
+        const schools = {
+
+            "Bright Future School": {
+                rating: "⭐ 4.8",
+                curriculum: "Cambridge",
+                fee: "$250",
+                library: "Yes",
+                computer: "Yes",
+                sports: "Yes",
+                smart: "Yes",
+                activities: "Excellent",
+                description: "Strong academics, modern facilities and highly qualified teachers."
+            },
+
+            "Green Valley Academy": {
+                rating: "⭐ 4.7",
+                curriculum: "Matric",
+                fee: "$280",
+                library: "Yes",
+                computer: "Yes",
+                sports: "No",
+                smart: "Yes",
+                activities: "Good",
+                description: "Balanced education with leadership and extracurricular focus."
+            },
+
+            "Oxford Modern School": {
+                rating: "⭐ 4.9",
+                curriculum: "IB",
+                fee: "$350",
+                library: "Yes",
+                computer: "Yes",
+                sports: "Yes",
+                smart: "Yes",
+                activities: "Excellent",
+                description: "Technology-enabled learning and innovation driven education."
+            },
+
+            "Sunrise International": {
+                rating: "⭐ 4.6",
+                curriculum: "American",
+                fee: "$230",
+                library: "Yes",
+                computer: "Yes",
+                sports: "Yes",
+                smart: "No",
+                activities: "Good",
+                description: "Nurturing environment with strong academic support."
+            },
+
+            "Beacon Heights School": {
+                rating: "⭐ 4.8",
+                curriculum: "Cambridge",
+                fee: "$300",
+                library: "Yes",
+                computer: "Yes",
+                sports: "Yes",
+                smart: "Yes",
+                activities: "Excellent",
+                description: "Known for outstanding faculty and student achievements."
+            },
+
+            "City Grammar School": {
+                rating: "⭐ 4.5",
+                curriculum: "Matric",
+                fee: "$220",
+                library: "Yes",
+                computer: "Yes",
+                sports: "No",
+                smart: "No",
+                activities: "Good",
+                description: "Affordable quality education with modern teaching methods."
+            },
+
+            "Scholars Academy": {
+                rating: "⭐ 4.7",
+                curriculum: "Cambridge",
+                fee: "$270",
+                library: "Yes",
+                computer: "Yes",
+                sports: "Yes",
+                smart: "Yes",
+                activities: "Very Good",
+                description: "Strong academic culture with innovation and creativity."
+            },
+
+            "Future Leaders School": {
+                rating: "⭐ 4.9",
+                curriculum: "IB",
+                fee: "$320",
+                library: "Yes",
+                computer: "Yes",
+                sports: "Yes",
+                smart: "Yes",
+                activities: "Excellent",
+                description: "Developing future leaders through academics and life skills."
+            }
+
+        };
+
+        function compareSchools() {
+
+            const s1 = document.getElementById("school1").value;
+            const s2 = document.getElementById("school2").value;
+
+            if (!s1 || !s2) {
+                alert("Please select both schools.");
+                return;
+            }
+
+            const school1 = schools[s1];
+            const school2 = schools[s2];
+
+            document.getElementById("comparisonResult").style.display = "block";
+
+            document.getElementById("school1Name").innerText = s1;
+            document.getElementById("school2Name").innerText = s2;
+
+            document.getElementById("rating1").innerText = school1.rating;
+            document.getElementById("rating2").innerText = school2.rating;
+
+            document.getElementById("curriculum1").innerText = school1.curriculum;
+            document.getElementById("curriculum2").innerText = school2.curriculum;
+
+            document.getElementById("fee1").innerText = school1.fee;
+            document.getElementById("fee2").innerText = school2.fee;
+
+            document.getElementById("library1").innerText = school1.library;
+            document.getElementById("library2").innerText = school2.library;
+
+            document.getElementById("computer1").innerText = school1.computer;
+            document.getElementById("computer2").innerText = school2.computer;
+
+            document.getElementById("sports1").innerText = school1.sports;
+            document.getElementById("sports2").innerText = school2.sports;
+
+            document.getElementById("smart1").innerText = school1.smart;
+            document.getElementById("smart2").innerText = school2.smart;
+
+            document.getElementById("activity1").innerText = school1.activities;
+            document.getElementById("activity2").innerText = school2.activities;
+
+            document.getElementById("highlightTitle1").innerText = "Why Choose " + s1 + "?";
+            document.getElementById("highlightTitle2").innerText = "Why Choose " + s2 + "?";
+
+            document.getElementById("highlightDesc1").innerText = school1.description;
+            document.getElementById("highlightDesc2").innerText = school2.description;
+
+            document.getElementById("recommendationText").innerText =
+                s1 + " and " + s2 +
+                " both offer quality education. Compare facilities, fees and ratings to determine which school best suits your child's needs.";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

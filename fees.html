@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School Fees | Pick My School</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, .9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, .05);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        .logo span {
+            color: #111827;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 80px;
+            right: -100%;
+            width: 280px;
+            background: white;
+            padding: 25px;
+            box-shadow: -5px 10px 25px rgba(0, 0, 0, .08);
+            transition: .4s;
+            border-radius: 20px 0 0 20px;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 14px 0;
+            text-decoration: none;
+            color: #374151;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 150px 7% 80px;
+            text-align: center;
+            background: linear-gradient(135deg,
+                    #eff6ff,
+                    #ffffff);
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 760px;
+            margin: auto;
+            line-height: 1.9;
+            color: #6b7280;
+        }
+
+        /* STATS */
+
+        .stats {
+            padding: 80px 7%;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .stat-card h2 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #6b7280;
+        }
+
+        /* TABLE */
+
+        .fee-table-section {
+            padding: 20px 7% 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #6b7280;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+        }
+
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        .fee-table th {
+            background: #2563eb;
+            color: white;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .fee-table td {
+            padding: 18px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .fee-table tr:hover {
+            background: #f8fafc;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:992px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .nav-links,
+            .nav-btn {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Pick<span>MySchool</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="schools.html">Schools</a>
+            <a href="compare.html">Compare</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="fees.html">Fees</a>
+            <a href="career.html">Career</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <button class="nav-btn">
+            Explore Schools
+        </button>
+
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </nav>
+
+    <!-- MOBILE MENU -->
+
+    <div class="mobile-menu" id="mobileMenu">
+
+        <a href="index.html">Home</a>
+        <a href="schools.html">Schools</a>
+        <a href="compare.html">Compare</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="fees.html">Fees</a>
+        <a href="career.html">Career</a>
+        <a href="contact.html">Contact</a>
+
+    </div>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>School Fee Structure</h1>
+
+        <p>
+            Compare tuition fees, admission charges and annual expenses across different schools to make informed
+            educational decisions for your child.
+        </p>
+
+    </section>
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h2>8</h2>
+                <p>Schools Listed</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>$278</h2>
+                <p>Average Monthly Fee</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>$220</h2>
+                <p>Lowest Monthly Fee</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>$350</h2>
+                <p>Highest Monthly Fee</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEE TABLE -->
+
+    <section class="fee-table-section">
+
+        <div class="section-title">
+
+            <h2>Fee Comparison Table</h2>
+
+            <p>
+                Compare admission fees, tuition charges and annual expenses side by side.
+            </p>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table class="fee-table">
+
+                <thead>
+
+                    <tr>
+                        <th>School</th>
+                        <th>Curriculum</th>
+                        <th>Admission Fee</th>
+                        <th>Monthly Fee</th>
+                        <th>Annual Charges</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Bright Future School</td>
+                        <td>Cambridge</td>
+                        <td>$500</td>
+                        <td>$250</td>
+                        <td>$400</td>
+                    </tr>
+
+                    <tr>
+                        <td>Green Valley Academy</td>
+                        <td>Matric</td>
+                        <td>$450</td>
+                        <td>$280</td>
+                        <td>$350</td>
+                    </tr>
+
+                    <tr>
+                        <td>Oxford Modern School</td>
+                        <td>IB</td>
+                        <td>$700</td>
+                        <td>$350</td>
+                        <td>$550</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sunrise International</td>
+                        <td>American</td>
+                        <td>$400</td>
+                        <td>$230</td>
+                        <td>$300</td>
+                    </tr>
+
+                    <tr>
+                        <td>Beacon Heights School</td>
+                        <td>Cambridge</td>
+                        <td>$650</td>
+                        <td>$300</td>
+                        <td>$500</td>
+                    </tr>
+
+                    <tr>
+                        <td>City Grammar School</td>
+                        <td>Matric</td>
+                        <td>$350</td>
+                        <td>$220</td>
+                        <td>$280</td>
+                    </tr>
+
+                    <tr>
+                        <td>Scholars Academy</td>
+                        <td>Cambridge</td>
+                        <td>$550</td>
+                        <td>$270</td>
+                        <td>$450</td>
+                    </tr>
+
+                    <tr>
+                        <td>Future Leaders School</td>
+                        <td>IB</td>
+                        <td>$750</td>
+                        <td>$320</td>
+                        <td>$600</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- FEE CARDS -->
+
+    <section class="fee-cards-section">
+
+        <div class="section-title">
+
+            <h2>School Fee Details</h2>
+
+            <p>
+                View detailed fee information for each school.
+            </p>
+
+        </div>
+
+        <div class="fee-cards-grid">
+
+            <div class="fee-card">
+                <h3>Bright Future School</h3>
+                <p>Admission Fee: $500</p>
+                <p>Monthly Fee: $250</p>
+                <p>Annual Charges: $400</p>
+                <button onclick="openFeeModal('bright')">
+                    View Details
+                </button>
+            </div>
+
+            <div class="fee-card">
+                <h3>Green Valley Academy</h3>
+                <p>Admission Fee: $450</p>
+                <p>Monthly Fee: $280</p>
+                <p>Annual Charges: $350</p>
+                <button onclick="openFeeModal('green')">
+                    View Details
+                </button>
+            </div>
+
+            <div class="fee-card">
+                <h3>Oxford Modern School</h3>
+                <p>Admission Fee: $700</p>
+                <p>Monthly Fee: $350</p>
+                <p>Annual Charges: $550</p>
+                <button onclick="openFeeModal('oxford')">
+                    View Details
+                </button>
+            </div>
+
+            <div class="fee-card">
+                <h3>Sunrise International</h3>
+                <p>Admission Fee: $400</p>
+                <p>Monthly Fee: $230</p>
+                <p>Annual Charges: $300</p>
+                <button onclick="openFeeModal('sunrise')">
+                    View Details
+                </button>
+            </div>
+
+            <div class="fee-card">
+                <h3>Beacon Heights School</h3>
+                <p>Admission Fee: $650</p>
+                <p>Monthly Fee: $300</p>
+                <p>Annual Charges: $500</p>
+                <button onclick="openFeeModal('beacon')">
+                    View Details
+                </button>
+            </div>
+
+            <div class="fee-card">
+                <h3>City Grammar School</h3>
+                <p>Admission Fee: $350</p>
+                <p>Monthly Fee: $220</p>
+                <p>Annual Charges: $280</p>
+                <button onclick="openFeeModal('city')">
+                    View Details
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MODAL -->
+
+    <div class="modal" id="feeModal">
+
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeFeeModal()">
+
+                &times;
+
+            </span>
+
+            <h2 id="modalTitle"></h2>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+    <!-- TIPS -->
+
+    <section class="tips-section">
+
+        <div class="tips-box">
+
+            <h2>Tips Before Comparing School Fees</h2>
+
+            <ul>
+
+                <li>Consider transportation costs.</li>
+
+                <li>Check annual and examination charges.</li>
+
+                <li>Evaluate facilities included in fees.</li>
+
+                <li>Compare value and quality, not only price.</li>
+
+                <li>Review extracurricular opportunities.</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>Pick My School</h3>
+                <p>
+                    Helping parents discover and compare schools
+                    with confidence.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="schools.html">Schools</a>
+                <a href="compare.html">Compare</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="fees.html">Fees</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>info@pickmyschool.com</p>
+                <p>+92 300 1234567</p>
+                <p>Karachi, Pakistan</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Pick My School. All Rights Reserved.
+        </div>
+
+    </footer>
+
+    <style>
+        /* FEE CARDS */
+
+        .fee-cards-section {
+            padding: 20px 7% 80px;
+        }
+
+        .fee-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .fee-card {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+        }
+
+        .fee-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .fee-card p {
+            margin-bottom: 10px;
+            color: #6b7280;
+        }
+
+        .fee-card button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .7);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            padding: 30px;
+            border-radius: 24px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* TIPS */
+
+        .tips-section {
+            padding: 20px 7% 80px;
+        }
+
+        .tips-box {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+        }
+
+        .tips-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .tips-box ul {
+            padding-left: 20px;
+            line-height: 2;
+            color: #6b7280;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #111827;
+            padding: 80px 7% 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-grid h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-grid p,
+        .footer-grid a {
+            color: #9ca3af;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:992px) {
+
+            .fee-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .fee-cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+
+    <script>
+
+        function toggleMenu() {
+
+            document
+                .getElementById("mobileMenu")
+                .classList.toggle("active");
+
+        }
+
+        const feeData = {
+
+            bright: {
+                name: "Bright Future School",
+                content: `
+<p><strong>Admission Fee:</strong> $500</p>
+<p><strong>Monthly Tuition:</strong> $250</p>
+<p><strong>Annual Charges:</strong> $400</p>
+<p><strong>Transport Fee:</strong> $35/month</p>
+<p><strong>Exam Fee:</strong> $80/year</p>
+<p><strong>Total Estimated Yearly Cost:</strong> $4,180</p>
+`
+            },
+
+            green: {
+                name: "Green Valley Academy",
+                content: `
+<p><strong>Admission Fee:</strong> $450</p>
+<p><strong>Monthly Tuition:</strong> $280</p>
+<p><strong>Annual Charges:</strong> $350</p>
+<p><strong>Transport Fee:</strong> $30/month</p>
+<p><strong>Exam Fee:</strong> $75/year</p>
+<p><strong>Total Estimated Yearly Cost:</strong> $4,235</p>
+`
+            },
+
+            oxford: {
+                name: "Oxford Modern School",
+                content: `
+<p><strong>Admission Fee:</strong> $700</p>
+<p><strong>Monthly Tuition:</strong> $350</p>
+<p><strong>Annual Charges:</strong> $550</p>
+<p><strong>Transport Fee:</strong> $45/month</p>
+<p><strong>Exam Fee:</strong> $100/year</p>
+<p><strong>Total Estimated Yearly Cost:</strong> $6,090</p>
+`
+            },
+
+            sunrise: {
+                name: "Sunrise International",
+                content: `
+<p><strong>Admission Fee:</strong> $400</p>
+<p><strong>Monthly Tuition:</strong> $230</p>
+<p><strong>Annual Charges:</strong> $300</p>
+<p><strong>Transport Fee:</strong> $25/month</p>
+<p><strong>Exam Fee:</strong> $60/year</p>
+<p><strong>Total Estimated Yearly Cost:</strong> $3,820</p>
+`
+            },
+
+            beacon: {
+                name: "Beacon Heights School",
+                content: `
+<p><strong>Admission Fee:</strong> $650</p>
+<p><strong>Monthly Tuition:</strong> $300</p>
+<p><strong>Annual Charges:</strong> $500</p>
+<p><strong>Transport Fee:</strong> $40/month</p>
+<p><strong>Exam Fee:</strong> $90/year</p>
+<p><strong>Total Estimated Yearly Cost:</strong> $5,320</p>
+`
+            },
+
+            city: {
+                name: "City Grammar School",
+                content: `
+<p><strong>Admission Fee:</strong> $350</p>
+<p><strong>Monthly Tuition:</strong> $220</p>
+<p><strong>Annual Charges:</strong> $280</p>
+<p><strong>Transport Fee:</strong> $20/month</p>
+<p><strong>Exam Fee:</strong> $50/year</p>
+<p><strong>Total Estimated Yearly Cost:</strong> $3,560</p>
+`
+            }
+
+        };
+
+        function openFeeModal(id) {
+
+            document.getElementById("feeModal")
+                .style.display = "flex";
+
+            document.getElementById("modalTitle")
+                .innerText = feeData[id].name;
+
+            document.getElementById("modalContent")
+                .innerHTML = feeData[id].content;
+
+        }
+
+        function closeFeeModal() {
+
+            document.getElementById("feeModal")
+                .style.display = "none";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

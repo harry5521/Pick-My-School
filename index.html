@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pick My School</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        /* =========================
+NAVBAR
+========================= */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, .9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, .05);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        .logo span {
+            color: #111827;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .nav-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 80px;
+            right: -100%;
+            width: 280px;
+            background: white;
+            padding: 25px;
+            box-shadow: -5px 10px 25px rgba(0, 0, 0, .08);
+            transition: .4s;
+            border-radius: 20px 0 0 20px;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 14px 0;
+            text-decoration: none;
+            color: #374151;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* =========================
+HERO
+========================= */
+
+        .hero {
+            padding: 160px 7% 100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            background: linear-gradient(135deg,
+                    #eff6ff,
+                    #ffffff);
+        }
+
+        .hero-content h1 {
+            font-size: 65px;
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 span {
+            color: #2563eb;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #6b7280;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            padding: 15px 28px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .secondary-btn {
+            padding: 15px 28px;
+            border: 2px solid #2563eb;
+            background: white;
+            color: #2563eb;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .08);
+        }
+
+        /* =========================
+STATS
+========================= */
+
+        .stats {
+            padding: 90px 7%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-card i {
+            font-size: 38px;
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: #6b7280;
+        }
+
+        /* =========================
+WHY US
+========================= */
+
+        .why {
+            padding: 100px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.9;
+            color: #6b7280;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .why-card {
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+            transition: .3s;
+        }
+
+        .why-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .why-card i {
+            font-size: 40px;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+
+        .why-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .why-card p {
+            line-height: 1.8;
+            color: #6b7280;
+        }
+
+        /* =========================
+FEATURED SCHOOLS
+========================= */
+
+        .featured-schools {
+            padding: 100px 7%;
+            background: white;
+        }
+
+        .school-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .school-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+            transition: .3s;
+        }
+
+        .school-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .school-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .school-content {
+            padding: 25px;
+        }
+
+        .school-content h3 {
+            margin-bottom: 12px;
+        }
+
+        .school-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .school-content p {
+            line-height: 1.8;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .school-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* CTA */
+
+        .cta {
+            padding: 0 7% 100px;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg,
+                    #2563eb,
+                    #1d4ed8);
+            padding: 70px;
+            border-radius: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-box h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .cta-box p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .7);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 700px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 24px;
+            position: relative;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #111827;
+            padding: 80px 7% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-grid h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-grid p,
+        .footer-grid a {
+            color: #9ca3af;
+            line-height: 1.9;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1100px) {
+
+            .school-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .cta-box {
+                padding: 40px 25px;
+            }
+
+            .cta-box h2 {
+                font-size: 32px;
+            }
+
+        }
+
+        /* =========================
+RESPONSIVE
+========================= */
+
+        @media(max-width:1100px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .nav-links,
+            .nav-btn {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding-top: 130px;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 34px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Pick<span>MySchool</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="schools.html">Schools</a>
+            <a href="compare.html">Compare</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="fees.html">Fees</a>
+            <a href="career.html">Career</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <button class="nav-btn">
+            Explore Schools
+        </button>
+
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </nav>
+
+    <!-- MOBILE MENU -->
+
+    <div class="mobile-menu" id="mobileMenu">
+
+        <a href="index.html">Home</a>
+        <a href="schools.html">Schools</a>
+        <a href="compare.html">Compare Schools</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="fees.html">Fees</a>
+        <a href="career.html">Career Guidance</a>
+        <a href="contact.html">Contact</a>
+
+    </div>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Right School,
+                <span>Right Future</span>
+            </h1>
+
+            <p>
+                Pick My School helps parents discover verified schools,
+                compare fee structures, read honest parent reviews and
+                make informed educational decisions with confidence.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn">
+                    Explore Schools
+                </button>
+
+                <button class="secondary-btn">
+                    Compare Schools
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200" alt="School">
+
+        </div>
+
+    </section>
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <i class="fa-solid fa-school"></i>
+            <h2>100+</h2>
+            <p>Schools Listed</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-star"></i>
+            <h2>5000+</h2>
+            <p>Verified Reviews</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-users"></i>
+            <h2>20K+</h2>
+            <p>Parents Helped</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-location-dot"></i>
+            <h2>25+</h2>
+            <p>Cities Covered</p>
+        </div>
+
+    </section>
+
+    <!-- WHY CHOOSE US -->
+
+    <section class="why">
+
+        <div class="section-title">
+
+            <h2>Why Pick My School?</h2>
+
+            <p>
+                A smarter way for parents to find schools,
+                compare options and make better educational decisions.
+            </p>
+
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <i class="fa-solid fa-circle-check"></i>
+                <h3>Verified Information</h3>
+                <p>
+                    Accurate school profiles, facilities and curriculum details.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <i class="fa-solid fa-comments"></i>
+                <h3>Honest Reviews</h3>
+                <p>
+                    Read genuine experiences shared by parents.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <i class="fa-solid fa-money-bill-wave"></i>
+                <h3>Fee Transparency</h3>
+                <p>
+                    Compare fees and admission costs easily.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <h3>School Comparison</h3>
+                <p>
+                    Compare multiple schools side by side.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FEATURED SCHOOLS -->
+
+    <section class="featured-schools">
+
+        <div class="section-title">
+            <h2>Featured Schools</h2>
+            <p>
+                Explore some of the most popular schools trusted by parents
+                for academic excellence and student development.
+            </p>
+        </div>
+
+        <div class="school-grid">
+
+            <div class="school-card">
+
+                <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b" alt="School">
+
+                <div class="school-content">
+
+                    <h3>Bright Future School</h3>
+
+                    <div class="school-info">
+                        <span>⭐ 4.8 Rating</span>
+                        <span>$250/month</span>
+                    </div>
+
+                    <p>
+                        Known for strong academics, modern facilities and highly qualified teachers.
+                    </p>
+
+                    <button class="school-btn" onclick="openModal(
+'Bright Future School',
+'https://images.unsplash.com/photo-1580582932707-520aed937b7b',
+'Bright Future School provides quality education, science labs, computer labs, sports facilities and excellent academic performance.'
+)">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="school-card">
+
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1" alt="School">
+
+                <div class="school-content">
+
+                    <h3>Green Valley Academy</h3>
+
+                    <div class="school-info">
+                        <span>⭐ 4.7 Rating</span>
+                        <span>$280/month</span>
+                    </div>
+
+                    <p>
+                        Focused on creativity, leadership development and student growth.
+                    </p>
+
+                    <button class="school-btn" onclick="openModal(
+'Green Valley Academy',
+'https://images.unsplash.com/photo-1523050854058-8df90110c9f1',
+'Green Valley Academy offers balanced education with extracurricular activities, digital classrooms and leadership programs.'
+)">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="school-card">
+
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7" alt="School">
+
+                <div class="school-content">
+
+                    <h3>Oxford Modern School</h3>
+
+                    <div class="school-info">
+                        <span>⭐ 4.9 Rating</span>
+                        <span>$350/month</span>
+                    </div>
+
+                    <p>
+                        Future-ready education with technology integrated learning.
+                    </p>
+
+                    <button class="school-btn" onclick="openModal(
+'Oxford Modern School',
+'https://images.unsplash.com/photo-1509062522246-3755977927d7',
+'Oxford Modern School is recognized for innovation, smart classrooms and excellent student outcomes.'
+)">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CTA SECTION -->
+
+    <section class="cta">
+
+        <div class="cta-box">
+
+            <h2>
+                Ready To Find The Perfect School?
+            </h2>
+
+            <p>
+                Compare schools, explore fees, read reviews and choose
+                the best educational environment for your child.
+            </p>
+
+            <div class="cta-buttons">
+
+                <button class="primary-btn">
+                    Explore Schools
+                </button>
+
+                <button class="secondary-btn">
+                    Compare Schools
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SCHOOL MODAL -->
+
+    <div class="modal" id="schoolModal">
+
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeModal()">
+                &times;
+            </span>
+
+            <img id="modalImage" src="">
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h3>Pick My School</h3>
+
+                <p>
+                    Helping parents make better educational decisions through
+                    verified information, fee transparency and trusted reviews.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="schools.html">Schools</a>
+                <a href="compare.html">Compare</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="fees.html">Fees</a>
+
+            </div>
+
+            <div>
+
+                <h3>Contact</h3>
+
+                <p>info@pickmyschool.com</p>
+                <p>+92 300 1234567</p>
+                <p>Karachi, Pakistan</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Pick My School. All Rights Reserved.
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        function toggleMenu() {
+            document
+                .getElementById("mobileMenu")
+                .classList.toggle("active");
+        }
+
+        function openModal(title, image, description) {
+
+            document.getElementById("modalTitle").innerText = title;
+
+            document.getElementById("modalImage").src = image;
+
+            document.getElementById("modalDescription").innerText = description;
+
+            document.getElementById("schoolModal").style.display = "flex";
+
+        }
+
+        function closeModal() {
+
+            document.getElementById("schoolModal").style.display = "none";
+
+        }
+
+        window.onclick = function (event) {
+
+            const modal =
+                document.getElementById("schoolModal");
+
+            if (event.target === modal) {
+
+                modal.style.display = "none";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

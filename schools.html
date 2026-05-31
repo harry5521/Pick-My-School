@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Schools | Pick My School</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, .9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, .05);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        .logo span {
+            color: #111827;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .nav-btn:hover {
+            background: #1d4ed8;
+        }
+
+
+        .menu-btn {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 80px;
+            right: -100%;
+            width: 280px;
+            background: white;
+            padding: 25px;
+            transition: .4s;
+            box-shadow: -5px 10px 25px rgba(0, 0, 0, .08);
+            border-radius: 20px 0 0 20px;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 14px 0;
+            text-decoration: none;
+            color: #374151;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            padding: 150px 7% 70px;
+            text-align: center;
+            background: linear-gradient(135deg,
+                    #eff6ff,
+                    #ffffff);
+        }
+
+        .page-header h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.9;
+            color: #6b7280;
+        }
+
+        /* SEARCH */
+
+        .search-section {
+            padding: 60px 7%;
+        }
+
+        .search-box {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 15px;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 16px;
+            border: none;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 16px 30px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* SCHOOL GRID */
+
+        .schools {
+            padding: 20px 7% 100px;
+        }
+
+        .school-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .school-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+            transition: .3s;
+        }
+
+        .school-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .school-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .school-content {
+            padding: 25px;
+        }
+
+        .school-content h3 {
+            margin-bottom: 12px;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .school-content p {
+            line-height: 1.8;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .school-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* HIDDEN SCHOOLS */
+
+        .hidden-school {
+            display: none;
+        }
+
+        /* =========================
+MODAL
+========================= */
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .7);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 750px;
+            padding: 30px;
+            border-radius: 24px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .facility-list {
+            margin-top: 15px;
+            padding-left: 20px;
+            line-height: 2;
+            color: #6b7280;
+        }
+
+        /* =========================
+FOOTER
+========================= */
+
+        footer {
+            background: #111827;
+            padding: 80px 7% 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-grid h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-grid p,
+        .footer-grid a {
+            color: #9ca3af;
+            line-height: 1.9;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        @media(max-width:900px) {
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1100px) {
+
+            .school-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .search-box {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media(max-width:768px) {
+            .nav-btn {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .page-header h1 {
+                font-size: 38px;
+            }
+
+            .search-box {
+                grid-template-columns: 1fr;
+            }
+
+            .school-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Pick<span>MySchool</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="schools.html">Schools</a>
+            <a href="compare.html">Compare</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="fees.html">Fees</a>
+            <a href="career.html">Career</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <button class="nav-btn">
+            Explore Schools
+        </button>
+
+        <div class="menu-btn" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+
+        <a href="index.html">Home</a>
+        <a href="schools.html">Schools</a>
+        <a href="compare.html">Compare</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="fees.html">Fees</a>
+        <a href="career.html">Career</a>
+        <a href="contact.html">Contact</a>
+
+    </div>
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <h1>Find Your Perfect School</h1>
+
+        <p>
+            Browse verified schools, compare facilities, ratings,
+            curriculum and fees before making the best decision.
+        </p>
+
+    </section>
+
+    <!-- SEARCH FILTER -->
+
+    <section class="search-section">
+
+        <div class="search-box">
+
+            <input type="text" id="searchInput" placeholder="Search School...">
+
+            <select id="cityFilter">
+
+                <option value="all">All Cities</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Islamabad">Islamabad</option>
+
+            </select>
+
+            <select id="curriculumFilter">
+
+                <option value="all">All Curriculum</option>
+                <option value="Cambridge">Cambridge</option>
+                <option value="Matric">Matric</option>
+                <option value="IB">IB</option>
+                <option value="American">American</option>
+
+            </select>
+
+            <button onclick="filterSchools()">
+                Search
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SCHOOLS -->
+
+    <section class="schools">
+
+        <div class="school-grid">
+
+            <!-- SCHOOL 1 -->
+
+            <div class="school-card" data-name="Bright Future School" data-city="Karachi" data-curriculum="Cambridge">
+
+                <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b">
+
+                <div class="school-content">
+
+                    <h3>Bright Future School</h3>
+
+                    <div class="meta">
+                        <span>⭐ 4.8</span>
+                        <span>$250/month</span>
+                    </div>
+
+                    <p>
+                        Strong academics, modern classrooms and excellent facilities.
+                    </p>
+
+                    <button class="school-btn">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- SCHOOL 2 -->
+
+            <div
+            class="school-card"
+            data-name="Green Valley Academy"
+            data-city="Lahore"
+            data-curriculum="Matric"
+            >
+
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1">
+
+                <div class="school-content">
+
+                    <h3>Green Valley Academy</h3>
+
+                    <div class="meta">
+                        <span>⭐ 4.7</span>
+                        <span>$280/month</span>
+                    </div>
+
+                    <p>
+                        Balanced education with leadership and extracurricular focus.
+                    </p>
+
+                    <button class="school-btn">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- SCHOOL 3 -->
+
+            <div class="school-card" data-name="Oxford Modern School" data-city="Islamabad" data-curriculum="IB">
+
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7">
+
+                <div class="school-content">
+
+                    <h3>Oxford Modern School</h3>
+
+                    <div class="meta">
+                        <span>⭐ 4.9</span>
+                        <span>$350/month</span>
+                    </div>
+
+                    <p>
+                        Technology-enabled learning and future-ready education.
+                    </p>
+
+                    <button class="school-btn">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- SCHOOL 4 -->
+
+            <div class="school-card" data-name="Sunrise International" data-city="Karachi" data-curriculum="American">
+
+                <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80">
+
+                <div class="school-content">
+
+                    <h3>Sunrise International</h3>
+
+                    <div class="meta">
+                        <span>⭐ 4.6</span>
+                        <span>$230/month</span>
+                    </div>
+
+                    <p>
+                        A nurturing environment with strong academic support.
+                    </p>
+
+                    <button class="school-btn">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- SCHOOL 5 -->
+
+            <div class="school-card" data-name="Beacon Heights School" data-city="Lahore" data-curriculum="Matric">
+
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754">
+
+                <div class="school-content">
+
+                    <h3>Beacon Heights School</h3>
+
+                    <div class="meta">
+                        <span>⭐ 4.8</span>
+                        <span>$300/month</span>
+                    </div>
+
+                    <p>
+                        Known for excellent faculty and student achievements.
+                    </p>
+
+                    <button class="school-btn">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- SCHOOL 6 -->
+
+            <div class="school-card" data-name="City Grammar School" data-city="Lahore" data-curriculum="Matric">
+
+                <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290">
+
+                <div class="school-content">
+
+                    <h3>City Grammar School</h3>
+
+                    <div class="meta">
+                        <span>⭐ 4.5</span>
+                        <span>$220/month</span>
+                    </div>
+
+                    <p>
+                        Affordable quality education with modern learning methods.
+                    </p>
+
+                    <button class="school-btn">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCHOOL 7 -->
+
+            <div class="school-card" data-name="Scholars Academy" data-city="Islamabad" data-curriculum="Cambridge">
+
+                <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0">
+
+                <div class="school-content">
+
+                    <h3>Scholars Academy</h3>
+
+                    <div class="meta">
+                        <span>⭐ 4.7</span>
+                        <span>$270/month</span>
+                    </div>
+
+                    <p>
+                        Strong academic culture with focus on innovation and creativity.
+                    </p>
+
+                    <button class="school-btn" onclick="openModal(
+                        'Scholars Academy',
+                        'https://images.unsplash.com/photo-1513258496099-48168024aec0',
+                        'Scholars Academy provides Cambridge curriculum, science laboratories, computer labs, library facilities and active student clubs.',
+                        'Cambridge',
+                        '$270/month',
+                        '4.7'
+                        )">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- SCHOOL 8 -->
+
+            <div class="school-card" data-name="Future Leaders School" data-city="Karachi" data-curriculum="IB">
+
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7">
+
+                <div class="school-content">
+
+                    <h3>Future Leaders School</h3>
+
+                    <div class="meta">
+                        <span>⭐ 4.9</span>
+                        <span>$320/month</span>
+                    </div>
+
+                    <p>
+                        Developing future leaders through academics and life skills.
+                    </p>
+
+                    <button class="school-btn" onclick="openModal(
+                        'Future Leaders School',
+                        'https://images.unsplash.com/photo-1509062522246-3755977927d7',
+                        'Future Leaders School focuses on leadership development, technology integration, sports and academic excellence.',
+                        'IB',
+                        '$320/month',
+                        '4.9'
+                        )">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- LOAD MORE -->
+
+        <!-- <div style="text-align:center; margin-top:40px;">
+
+            <button id="loadMoreBtn" class="school-btn" style="max-width:250px;" onclick="loadMoreSchools()">
+
+                Load More Schools
+
+            </button>
+
+        </div> -->
+
+    </section>
+
+    <!-- SCHOOL MODAL -->
+
+    <div class="modal" id="schoolModal">
+
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeModal()">
+
+                &times;
+
+            </span>
+
+            <img id="modalImage">
+
+            <h2 id="modalTitle"></h2>
+
+            <div class="modal-meta">
+
+                <span id="modalRating"></span>
+
+                <span id="modalCurriculum"></span>
+
+                <span id="modalFee"></span>
+
+            </div>
+
+            <p id="modalDescription"></p>
+
+            <h3 style="margin-top:25px;">
+                Facilities
+            </h3>
+
+            <ul class="facility-list">
+
+                <li>✔ Smart Classrooms</li>
+                <li>✔ Computer Lab</li>
+                <li>✔ Science Laboratory</li>
+                <li>✔ School Library</li>
+                <li>✔ Sports Ground</li>
+                <li>✔ Activity Hall</li>
+
+            </ul>
+
+            <h3 style="margin-top:25px;">
+                Contact Information
+            </h3>
+
+            <p>
+                📞 +92 300 1234567
+            </p>
+
+            <p>
+                ✉ info@school.edu.pk
+            </p>
+
+            <p>
+                📍 Karachi, Pakistan
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h3>Pick My School</h3>
+
+                <p>
+                    Helping parents compare schools,
+                    fees and reviews to make better
+                    educational decisions.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="schools.html">Schools</a>
+                <a href="compare.html">Compare Schools</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="fees.html">Fee Structure</a>
+
+            </div>
+
+            <div>
+
+                <h3>Contact</h3>
+
+                <p>info@pickmyschool.com</p>
+                <p>+92 300 1234567</p>
+                <p>Karachi, Pakistan</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 Pick My School. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        /* MOBILE MENU */
+
+        function toggleMenu() {
+
+            document
+                .getElementById("mobileMenu")
+                .classList.toggle("active");
+
+        }
+
+        /* LOAD MORE */
+
+        function loadMoreSchools() {
+
+            const hiddenSchools =
+                document.querySelectorAll(".hidden-school");
+
+            hiddenSchools.forEach(school => {
+
+                school.style.display = "block";
+
+            });
+
+            document
+                .getElementById("loadMoreBtn")
+                .style.display = "none";
+
+        }
+
+        /* SCHOOL MODAL */
+
+        function openModal(
+            title,
+            image,
+            description,
+            curriculum,
+            fee,
+            rating
+        ) {
+
+            document.getElementById("modalTitle").innerText = title;
+
+            document.getElementById("modalImage").src = image;
+
+            document.getElementById("modalDescription").innerText = description;
+
+            document.getElementById("modalCurriculum").innerText =
+                "Curriculum: " + curriculum;
+
+            document.getElementById("modalFee").innerText =
+                "Fee: " + fee;
+
+            document.getElementById("modalRating").innerText =
+                "Rating: ⭐ " + rating;
+
+            document.getElementById("schoolModal").style.display =
+                "flex";
+
+        }
+
+        function closeModal() {
+
+            document.getElementById("schoolModal").style.display =
+                "none";
+
+        }
+
+        window.onclick = function (event) {
+
+            const modal =
+                document.getElementById("schoolModal");
+
+            if (event.target === modal) {
+
+                modal.style.display = "none";
+
+            }
+
+        }
+
+        function filterSchools() {
+
+            const searchText =
+                document
+                    .getElementById("searchInput")
+                    .value
+                    .toLowerCase();
+
+            const city =
+                document
+                    .getElementById("cityFilter")
+                    .value;
+
+            const curriculum =
+                document
+                    .getElementById("curriculumFilter")
+                    .value;
+
+            const schools =
+                document.querySelectorAll(".school-card");
+
+            schools.forEach(school => {
+
+                const name =
+                    school.dataset.name.toLowerCase();
+
+                const schoolCity =
+                    school.dataset.city;
+
+                const schoolCurriculum =
+                    school.dataset.curriculum;
+
+                const matchesSearch =
+                    name.includes(searchText);
+
+                const matchesCity =
+                    city === "all" ||
+                    schoolCity === city;
+
+                const matchesCurriculum =
+                    curriculum === "all" ||
+                    schoolCurriculum === curriculum;
+
+                if (
+                    matchesSearch &&
+                    matchesCity &&
+                    matchesCurriculum
+                ) {
+
+                    school.style.display = "block";
+
+                } else {
+
+                    school.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
